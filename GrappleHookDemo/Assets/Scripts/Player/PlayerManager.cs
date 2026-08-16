@@ -7,6 +7,8 @@ public class PlayerManager : MonoBehaviour
     PlayerCameraController _cameraController;
     [SerializeField]
     BaseMovement _baseMovement;
+    [SerializeField]
+    GrappleShooter _grappleShooter;
 
     private void Start()
     {
@@ -38,5 +40,9 @@ public class PlayerManager : MonoBehaviour
     public void OnJump(InputAction.CallbackContext context)
     {
         _baseMovement.JumpLogic(context);
+    }
+    public void OnShootGrapple(InputAction.CallbackContext context) 
+    {
+        _grappleShooter.ShootGrapple(context);
     }
 }
