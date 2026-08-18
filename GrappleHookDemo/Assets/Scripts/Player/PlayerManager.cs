@@ -9,7 +9,12 @@ public class PlayerManager : MonoBehaviour
     BaseMovement _baseMovement;
     [SerializeField]
     GrappleShooter _grappleShooter;
-
+    [SerializeField]
+    GameObject _shotLocation;
+    private void Awake()
+    {
+        _grappleShooter.AwakeGrappleShooter();
+    }
     private void Start()
     {
         _cameraController.StartCamera();
@@ -18,7 +23,7 @@ public class PlayerManager : MonoBehaviour
     private void Update()
     {
         _cameraController.UpdateCamera();
-        
+        _grappleShooter.UpdateGrappleShooter();
     }
     private void FixedUpdate()
     {
@@ -43,6 +48,7 @@ public class PlayerManager : MonoBehaviour
     }
     public void OnShootGrapple(InputAction.CallbackContext context) 
     {
-        _grappleShooter.ShootGrapple(context);
+        _grappleShooter.ShootGrapple(context, _shotLocation.transform);
+        Debug.Log(_shotLocation.transform.position);
     }
 }

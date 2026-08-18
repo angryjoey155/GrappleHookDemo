@@ -16,10 +16,10 @@ public class PlayerCameraController : MonoBehaviour
     public void LookLogic(InputAction.CallbackContext context)
     {
         _mouseInput = context.ReadValue<Vector2>();
-        _yaw -= _mouseInput.x * _sensitivity * Time.deltaTime;
+        _yaw -= _mouseInput.x * _sensitivity;
         transform.localEulerAngles = new Vector3(transform.localEulerAngles.x, -_yaw, 0f);
 
-        _pitch -= _mouseInput.y * _sensitivity * Time.deltaTime;
+        _pitch -= _mouseInput.y * _sensitivity;
         _pitch = Mathf.Clamp(_pitch, _minPitchAngle, _maxPitchAngle);
         transform.localEulerAngles = new Vector3(_pitch, transform.localEulerAngles.y, 0f); //up, down
     }
