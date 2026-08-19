@@ -2,16 +2,11 @@ using UnityEngine;
 
 public class PullingGrapple : GrappleBehaivor
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    float _pullingSpeed = 100f;
+    override public void FixedUpdateGrappleBehaivor()
     {
-        
+        Vector3 direction = _GrappleHitLoc - _objRigidbody.transform.position;
+        direction = direction.normalized * _pullingSpeed;
+        _objRigidbody.AddForce(direction);
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-    
 }

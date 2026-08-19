@@ -872,6 +872,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dec7633b3539c15469d62d14b9440f05, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GrappleShooter
+  _ropeMaterial: {fileID: 2100000, guid: 929a404d57ded954799e3acc448b2891, type: 2}
 --- !u!1 &909407086
 GameObject:
   m_ObjectHideFlags: 0

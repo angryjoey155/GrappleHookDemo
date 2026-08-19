@@ -33,6 +33,7 @@ public class PlayerManager : MonoBehaviour
         _baseMovement.SetUp(_cameraRotation * Vector3.up);
 
         _baseMovement.FixedMovementUpdate();
+        _grappleShooter.FixedUpdateGrappleShooter();
     }
     public void OnLook(InputAction.CallbackContext context)
     {
@@ -49,6 +50,5 @@ public class PlayerManager : MonoBehaviour
     public void OnShootGrapple(InputAction.CallbackContext context) 
     {
         _grappleShooter.ShootGrapple(context, _shotLocation.transform);
-        Debug.Log(_shotLocation.transform.position);
     }
 }
