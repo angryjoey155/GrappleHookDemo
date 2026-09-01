@@ -8,7 +8,7 @@ public class GrappleShooter : MonoBehaviour
     [SerializeField]
     Material _ropeMaterial;
 
-    GrappleBehaivor _curGrappleBehaivor = new PullingGrapple();
+    GrappleBehaivor _curGrappleBehaivor = new SpringGrapple();
     Rigidbody _rb;
     LineRenderer _lineRenderer;
     Transform _ShotPoint;
