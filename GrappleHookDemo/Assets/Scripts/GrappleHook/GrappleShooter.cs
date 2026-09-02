@@ -8,11 +8,12 @@ public class GrappleShooter : MonoBehaviour
     [SerializeField]
     Material _ropeMaterial;
 
-    GrappleBehaivor _curGrappleBehaivor = new SpringGrapple();
+    GrappleBehaivor _curGrappleBehaivor = null;
     Rigidbody _rb;
     LineRenderer _lineRenderer;
     Transform _ShotPoint;
     bool _isGrappled;
+    Vector3 _hitLocation;
     public void AwakeGrappleShooter()
     {
         _rb = GetComponent<Rigidbody>();
@@ -22,30 +23,31 @@ public class GrappleShooter : MonoBehaviour
         _lineRenderer.material = _ropeMaterial;
         _lineRenderer.enabled = false;
     }
-    public void ShootGrapple(InputAction.CallbackContext context, Transform ShotTransform)
+    public void ShootGrapple(Transform ShotTransform)
     {
-        bool isPressed = context.ReadValueAsButton();
         _ShotPoint = ShotTransform;
-       
-        if (isPressed)
-        {
-            Ray ray = new Ray(ShotTransform.position, ShotTransform.forward);
-            _isGrappled = Physics.Raycast(ray, out RaycastHit hitInfo, 10000f);
-            if (_isGrappled)
-            {
-                _lineRenderer.enabled = true;
-                _lineRenderer.SetPosition(0, ShotTransform.position);
-                _lineRenderer.SetPosition(1, hitInfo.point);
 
+        Ray ray = new Ray(ShotTransform.position, ShotTransform.forward);
+        _isGrappled = Physics.Raycast(ray, out RaycastHit hitInfo, 10000f);
+        if (_isGrappled)
+        {
+            _lineRenderer.enabled = true;
+            _lineRenderer.SetPosition(0, ShotTransform.position);
+            _lineRenderer.SetPosition(1, hitInfo.point);
+
+            if (_curGrappleBehaivor != null)
+            {
                 _curGrappleBehaivor.SetObjRigidbody(_rb);
                 _curGrappleBehaivor.SetHitLocation(hitInfo.point);
+                _hitLocation = hitInfo.point;
             }
         }
-        else
-        {
-            _lineRenderer.enabled = false;
-            _isGrappled = false;
-        }
+    }
+    public void CancelGrapple()
+    {
+        _lineRenderer.enabled = false;
+        _isGrappled = false;
+        _curGrappleBehaivor = null;
     }
     public void UpdateGrappleShooter()
     {
@@ -57,5 +59,14 @@ public class GrappleShooter : MonoBehaviour
         if (!_isGrappled) return;
 
         _curGrappleBehaivor.FixedUpdateGrappleBehaivor();
+    }
+    public void SwitchGrappleBehavior(GrappleBehaivor newBehaivor)
+    {
+        if (_isGrappled)
+        {
+            _curGrappleBehaivor = newBehaivor;
+            _curGrappleBehaivor.SetHitLocation(_hitLocation);
+            _curGrappleBehaivor.SetObjRigidbody(_rb);
+        }
     }
 }

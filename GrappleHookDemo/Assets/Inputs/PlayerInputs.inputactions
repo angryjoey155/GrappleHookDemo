@@ -45,6 +45,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "PullGrapple",
+                    "type": "Value",
+                    "id": "0ca0e61e-f5e9-4bad-95cf-2ca98770767b",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -133,6 +143,17 @@
                     "processors": "",
                     "groups": ";Mouse And Keyboard",
                     "action": "ShootGrapple",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "60ffe5b9-40b5-4789-8312-cb3aa3c264e6",
+                    "path": "<Mouse>/scroll/down",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Mouse And Keyboard",
+                    "action": "PullGrapple",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

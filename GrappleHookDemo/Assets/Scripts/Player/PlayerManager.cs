@@ -49,6 +49,19 @@ public class PlayerManager : MonoBehaviour
     }
     public void OnShootGrapple(InputAction.CallbackContext context) 
     {
-        _grappleShooter.ShootGrapple(context, _shotLocation.transform);
+        bool isPressed = context.ReadValueAsButton();
+
+        if (isPressed)
+        {
+            _grappleShooter.ShootGrapple(_shotLocation.transform);
+            _grappleShooter.SwitchGrappleBehavior(new SpringGrapple());
+        }
+        else 
+            _grappleShooter.CancelGrapple();
+
+    }
+    public void OnPullGrapple(InputAction.CallbackContext context)
+    {
+        _grappleShooter.SwitchGrappleBehavior(new PullingGrapple());
     }
 }

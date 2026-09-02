@@ -7,6 +7,6 @@ public class PullingGrapple : GrappleBehaivor
     {
         Vector3 direction = _GrappleHitLoc - _objRigidbody.transform.position;
         direction = direction.normalized * _pullingSpeed;
-        _objRigidbody.AddForce(direction);
+        _objRigidbody.AddForce(-direction);
     }
 }
