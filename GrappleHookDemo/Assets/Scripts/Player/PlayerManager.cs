@@ -53,8 +53,8 @@ public class PlayerManager : MonoBehaviour
 
         if (isPressed)
         {
+            _grappleShooter.SetGrappleBehavior(new PendulumGrapple());
             _grappleShooter.ShootGrapple(_shotLocation.transform);
-            _grappleShooter.SwitchGrappleBehavior(new SpringGrapple());
         }
         else 
             _grappleShooter.CancelGrapple();
@@ -62,6 +62,6 @@ public class PlayerManager : MonoBehaviour
     }
     public void OnPullGrapple(InputAction.CallbackContext context)
     {
-        _grappleShooter.SwitchGrappleBehavior(new PullingGrapple());
+        _grappleShooter.SetGrappleBehavior(new PullingGrapple());
     }
 }

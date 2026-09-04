@@ -10,7 +10,11 @@ public class SpringGrapple : GrappleBehaivor
     float _MaxTension = 150f;
     override public void FixedUpdateGrappleBehaivor()
     {
+        ApplySpringForce();
+    }
 
+    private void ApplySpringForce()
+    {
         float distance = (_objRigidbody.transform.position - _GrappleHitLoc).magnitude;
         float displacement = distance - _RestLength;
 

@@ -69,13 +69,14 @@ public class BaseMovement : MonoBehaviour
         _FinalForce += _rightVector * playerInput.x;
         _FinalForce *= _MovementControl * _airMultiplier * _MovementSpeed * Time.fixedDeltaTime;
         _rb.AddForce(_FinalForce);
-        ApplyGravity();
+
+        //ApplyGravity();
     }
     float _gravity = 9.81f;
     [SerializeField] float _GravityMultiplyer;
     void ApplyGravity()
     {
-        _rb.AddForce(Vector3.down * _gravity * _GravityMultiplyer);
+        _rb.AddForce(-_upVector * _gravity * _GravityMultiplyer);
     }
 
     float _sphereCastRadius = 0.5f;

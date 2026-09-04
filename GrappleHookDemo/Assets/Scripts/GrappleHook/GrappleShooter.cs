@@ -41,6 +41,8 @@ public class GrappleShooter : MonoBehaviour
                 _curGrappleBehaivor.SetHitLocation(hitInfo.point);
                 _hitLocation = hitInfo.point;
             }
+            else
+                Debug.LogWarning("No Grapple Behavior");
         }
     }
     public void CancelGrapple()
@@ -57,16 +59,15 @@ public class GrappleShooter : MonoBehaviour
     public void FixedUpdateGrappleShooter()
     {
         if (!_isGrappled) return;
+        if (_curGrappleBehaivor == null) return;
 
         _curGrappleBehaivor.FixedUpdateGrappleBehaivor();
     }
-    public void SwitchGrappleBehavior(GrappleBehaivor newBehaivor)
+    public void SetGrappleBehavior(GrappleBehaivor newBehaivor)
     {
-        if (_isGrappled)
-        {
-            _curGrappleBehaivor = newBehaivor;
-            _curGrappleBehaivor.SetHitLocation(_hitLocation);
-            _curGrappleBehaivor.SetObjRigidbody(_rb);
-        }
+        _curGrappleBehaivor = newBehaivor;
+        _curGrappleBehaivor.SetHitLocation(_hitLocation);
+        _curGrappleBehaivor.SetObjRigidbody(_rb);
+        _curGrappleBehaivor.StartGrappleHehaivor();
     }
 }
