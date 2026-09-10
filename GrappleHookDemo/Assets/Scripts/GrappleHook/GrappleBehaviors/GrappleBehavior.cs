@@ -8,15 +8,13 @@ public class GrappleBehaivor
     {
         Debug.LogWarning("No Logic/Null Behaivor");
     }
-    virtual public void StartGrappleHehaivor()
-    {
-
-    }
+    virtual public void StartGrappleHehaivor(){ }
+    virtual public void OnGrappleHit() { }
     public void SetHitLocation(Vector3 hitLoc)
     {
-        Debug.Log("Old Hit Loc: " + _GrappleHitLoc);
         _GrappleHitLoc = hitLoc;
-        Debug.Log("New Hit Loc: " + _GrappleHitLoc);
+
+        OnGrappleHit();
     }
     public void SetObjRigidbody(Rigidbody rb)
     {

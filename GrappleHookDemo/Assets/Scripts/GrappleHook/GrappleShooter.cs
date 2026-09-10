@@ -8,7 +8,7 @@ public class GrappleShooter : MonoBehaviour
     [SerializeField]
     Material _ropeMaterial;
 
-    GrappleBehaivor _curGrappleBehaivor = null;
+    GrappleBehaivor _curGrappleBehaivor = new PendulumGrapple();
     Rigidbody _rb;
     LineRenderer _lineRenderer;
     Transform _ShotPoint;
@@ -35,14 +35,14 @@ public class GrappleShooter : MonoBehaviour
             _lineRenderer.SetPosition(0, ShotTransform.position);
             _lineRenderer.SetPosition(1, hitInfo.point);
 
+
             if (_curGrappleBehaivor != null)
             {
                 _curGrappleBehaivor.SetObjRigidbody(_rb);
                 _curGrappleBehaivor.SetHitLocation(hitInfo.point);
-                _hitLocation = hitInfo.point;
             }
-            else
-                Debug.LogWarning("No Grapple Behavior");
+
+            _hitLocation = hitInfo.point;
         }
     }
     public void CancelGrapple()
@@ -66,8 +66,8 @@ public class GrappleShooter : MonoBehaviour
     public void SetGrappleBehavior(GrappleBehaivor newBehaivor)
     {
         _curGrappleBehaivor = newBehaivor;
-        _curGrappleBehaivor.SetHitLocation(_hitLocation);
         _curGrappleBehaivor.SetObjRigidbody(_rb);
+        _curGrappleBehaivor.SetHitLocation(_hitLocation);
         _curGrappleBehaivor.StartGrappleHehaivor();
     }
 }

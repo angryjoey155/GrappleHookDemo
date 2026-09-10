@@ -70,7 +70,7 @@ public class BaseMovement : MonoBehaviour
         _FinalForce *= _MovementControl * _airMultiplier * _MovementSpeed * Time.fixedDeltaTime;
         _rb.AddForce(_FinalForce);
 
-        //ApplyGravity();
+        ApplyGravity();
     }
     float _gravity = 9.81f;
     [SerializeField] float _GravityMultiplyer;

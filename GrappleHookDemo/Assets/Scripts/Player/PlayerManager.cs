@@ -53,8 +53,8 @@ public class PlayerManager : MonoBehaviour
 
         if (isPressed)
         {
-            _grappleShooter.SetGrappleBehavior(new PendulumGrapple());
             _grappleShooter.ShootGrapple(_shotLocation.transform);
+            _grappleShooter.SetGrappleBehavior(new PendulumGrapple());
         }
         else 
             _grappleShooter.CancelGrapple();
