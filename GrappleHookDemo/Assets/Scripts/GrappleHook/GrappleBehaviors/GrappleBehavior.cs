@@ -4,6 +4,8 @@ public class GrappleBehaivor
 {
     protected Vector3 _GrappleHitLoc;
     protected Rigidbody _objRigidbody;
+    protected GrappleShooter _grappleShooter;
+
     virtual public void FixedUpdateGrappleBehaivor()
     {
         Debug.LogWarning("No Logic/Null Behaivor");
@@ -19,5 +21,9 @@ public class GrappleBehaivor
     public void SetObjRigidbody(Rigidbody rb)
     {
         _objRigidbody = rb;
+    }
+    public void SetGrappleShooter(GrappleShooter shooter)
+    {
+        _grappleShooter = shooter;
     }
 }

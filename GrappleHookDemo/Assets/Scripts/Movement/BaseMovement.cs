@@ -72,6 +72,7 @@ public class BaseMovement : MonoBehaviour
 
         ApplyGravity();
     }
+
     float _gravity = 9.81f;
     [SerializeField] float _GravityMultiplyer;
     void ApplyGravity()
@@ -106,6 +107,4 @@ public class BaseMovement : MonoBehaviour
             _rb.AddForce(_upVector * _JumpStrength, ForceMode.Impulse);
         }
     }
-
-
 }

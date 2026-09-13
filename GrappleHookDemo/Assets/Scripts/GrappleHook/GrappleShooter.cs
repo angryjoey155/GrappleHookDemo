@@ -68,6 +68,7 @@ public class GrappleShooter : MonoBehaviour
         _curGrappleBehaivor = newBehaivor;
         _curGrappleBehaivor.SetObjRigidbody(_rb);
         _curGrappleBehaivor.SetHitLocation(_hitLocation);
+        _curGrappleBehaivor.SetGrappleShooter(this);
         _curGrappleBehaivor.StartGrappleHehaivor();
     }
 }
