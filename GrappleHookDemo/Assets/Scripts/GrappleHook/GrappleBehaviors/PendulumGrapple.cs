@@ -4,6 +4,7 @@ using UnityEngine;
 public class PendulumGrapple : GrappleBehaivor
 {
     float _ropeLength;
+    float _Damping = 0.5f;
     public override void StartGrappleHehaivor()
     {
 
@@ -15,10 +16,16 @@ public class PendulumGrapple : GrappleBehaivor
     }
     override public void FixedUpdateGrappleBehaivor()
     {
+        float distanceToGapple = (_objRigidbody.position - _GrappleHitLoc).magnitude;
+
         if ((_objRigidbody.position-_GrappleHitLoc).magnitude > _ropeLength)
         {
             ApplyPendulumForce();
             TugPlayer();
+        }
+        if (distanceToGapple < _ropeLength)
+        {
+            _ropeLength = distanceToGapple;
         }
     }
     void ApplyPendulumForce()
@@ -30,7 +37,7 @@ public class PendulumGrapple : GrappleBehaivor
         float centripetalAcceleration = _objRigidbody.linearVelocity.sqrMagnitude / _ropeLength;
         Vector3 tension = _objRigidbody.mass * (centripetalAcceleration + Physics.gravity.magnitude*Mathf.Cos(theta)) * direction;
 
-        _objRigidbody.AddForce(tension, ForceMode.Force);
+        _objRigidbody.AddForce(tension - _objRigidbody.linearVelocity * _Damping, ForceMode.Force);
     }
     private void TugPlayer()
     {

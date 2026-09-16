@@ -54,7 +54,15 @@ public class PlayerManager : MonoBehaviour
         if (isPressed)
         {
             _grappleShooter.ShootGrapple(_shotLocation.transform);
-            _grappleShooter.SetGrappleBehavior(new PendulumGrapple());
+
+            if (_isHardened)
+            {
+                _grappleShooter.SetGrappleBehavior(new PendulumGrapple());
+            }
+            else
+            {
+                _grappleShooter.SetGrappleBehavior(new SpringGrapple());
+            }
         }
         else 
             _grappleShooter.CancelGrapple();
@@ -63,5 +71,20 @@ public class PlayerManager : MonoBehaviour
     public void OnPullGrapple(InputAction.CallbackContext context)
     {
         _grappleShooter.SetGrappleBehavior(new PullingGrapple());
+    }
+
+    bool _isHardened;
+    public void OnHardenLine(InputAction.CallbackContext context)
+    {
+        _isHardened = context.ReadValueAsButton();
+
+        if (_isHardened)
+        {
+            _grappleShooter.SetGrappleBehavior(new PendulumGrapple());
+        }
+        else
+        {
+            _grappleShooter.SetGrappleBehavior(new SpringGrapple());
+        }
     }
 }

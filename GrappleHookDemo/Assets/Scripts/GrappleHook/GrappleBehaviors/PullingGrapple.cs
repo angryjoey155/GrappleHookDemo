@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class PullingGrapple : GrappleBehaivor
@@ -5,6 +6,12 @@ public class PullingGrapple : GrappleBehaivor
     float _pullingSpeed = 10f;
     float _ropeLength;
     public float _ropeMinLength = 10f;
+
+
+    float _SpringConstant = 20f;
+    float _RestLength = 0f;
+    float _Damping = 0.6f;
+    float _MaxTension = 150f;
     override public void OnGrappleHit()
     {
         _ropeLength = (_GrappleHitLoc - _objRigidbody.position).magnitude;
@@ -13,43 +20,31 @@ public class PullingGrapple : GrappleBehaivor
     {
         float distanceToGapple = (_objRigidbody.position - _GrappleHitLoc).magnitude;
 
-        if (distanceToGapple > _ropeLength)
+        
+        if (distanceToGapple < _ropeMinLength)
         {
+            //_ropeLength = distanceToGapple;
+            _grappleShooter.CancelGrapple();
         }
         else
         {
-            if(distanceToGapple > _ropeMinLength)
-            {
-                _ropeLength = distanceToGapple;
-            }
-            else
-            {
-                _grappleShooter.CancelGrapple();
-            }
         }
+        
 
         ApplyPullingForce();
     }
     void ApplyPullingForce()
     {
-        Vector3 direction = (_GrappleHitLoc - _objRigidbody.position).normalized;
-        float theta = Vector3.Angle(direction, Vector3.up) * Mathf.Deg2Rad;
+        float distance = (_objRigidbody.transform.position - _GrappleHitLoc).magnitude;
+        float displacement = distance - _RestLength;
 
-        float centripetalAcceleration = _objRigidbody.linearVelocity.sqrMagnitude / _ropeLength;
-        Vector3 tension = _objRigidbody.mass * (centripetalAcceleration + Physics.gravity.magnitude * Mathf.Cos(theta)) * direction;
-        
-        _objRigidbody.AddForce(tension, ForceMode.Force); //for pendulum behavior
+        if (displacement < 0)
+            return;
 
+        Vector3 direction = (_objRigidbody.transform.position - _GrappleHitLoc).normalized;
+        float force = -_SpringConstant * displacement;
+        force = Math.Clamp(force, -_MaxTension, _MaxTension);
 
-        _objRigidbody.AddForce(_objRigidbody.mass * _pullingSpeed * direction, ForceMode.Force);
-    }
-    private void TugPlayer()
-    {
-        Vector3 direction = (_GrappleHitLoc - _objRigidbody.position).normalized;
-
-        Vector3 tangentialVelocity = Vector3.ProjectOnPlane(_objRigidbody.linearVelocity, direction);
-        _objRigidbody.linearVelocity = tangentialVelocity;
-
-        _objRigidbody.position = _GrappleHitLoc - direction * _ropeLength;
+        _objRigidbody.AddForce(force * direction - _objRigidbody.linearVelocity * _Damping, ForceMode.Force);
     }
 }

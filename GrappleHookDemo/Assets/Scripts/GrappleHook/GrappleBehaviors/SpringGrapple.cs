@@ -4,10 +4,17 @@ using UnityEngine;
 
 public class SpringGrapple : GrappleBehaivor
 {
-    float _SpringConstant = 20f;
+    float _SpringConstant = 30f;
     float _RestLength = 10f;
-    float _Damping = 0.9f;
+    float _Damping = 0.1f;
     float _MaxTension = 150f;
+
+    float _displacementFromOrignialLocation = 5f;
+    public override void OnGrappleHit()
+    {
+        _RestLength = (_GrappleHitLoc - _objRigidbody.position).magnitude - _displacementFromOrignialLocation;
+
+    }
     override public void FixedUpdateGrappleBehaivor()
     {
         ApplySpringForce();

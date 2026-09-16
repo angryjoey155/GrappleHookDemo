@@ -55,6 +55,16 @@
                     "interactions": "",
                     "initialStateCheck": true,
                     "priority": 0
+                },
+                {
+                    "name": "HardenLine",
+                    "type": "Button",
+                    "id": "e46bcaf9-3f81-4441-b2a8-f9d64b4f6d70",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -154,6 +164,17 @@
                     "processors": "",
                     "groups": ";Mouse And Keyboard",
                     "action": "PullGrapple",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "2affb6ba-796f-40c3-bf30-5fb12c1a3625",
+                    "path": "<Keyboard>/shift",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "HardenLine",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
