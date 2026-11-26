@@ -1,8 +1,8 @@
 using UnityEngine;
 
-public class GrappleBehaivor
+public class GrappleBehavior
 {
-    protected Vector3 _GrappleHitLoc;
+    protected Vector3 _grappleHitLoc;
     protected Rigidbody _objRigidbody;
     protected GrappleShooter _grappleShooter;
 
@@ -10,11 +10,11 @@ public class GrappleBehaivor
     {
         Debug.LogWarning("No Logic/Null Behaivor");
     }
-    virtual public void StartGrappleHehaivor(){ }
+    virtual public void StartGrappleBehavior(){ }
     virtual public void OnGrappleHit() { }
     public void SetHitLocation(Vector3 hitLoc)
     {
-        _GrappleHitLoc = hitLoc;
+        _grappleHitLoc = hitLoc;
 
         OnGrappleHit();
     }

@@ -8,7 +8,7 @@ public class GrappleShooter : MonoBehaviour
     [SerializeField]
     Material _ropeMaterial;
 
-    GrappleBehaivor _curGrappleBehaivor = new PendulumGrapple();
+    GrappleBehavior _curGrappleBehavior = new PendulumGrapple();
     Rigidbody _rb;
     LineRenderer _lineRenderer;
     Transform _ShotPoint;
@@ -23,23 +23,23 @@ public class GrappleShooter : MonoBehaviour
         _lineRenderer.material = _ropeMaterial;
         _lineRenderer.enabled = false;
     }
-    public void ShootGrapple(Transform ShotTransform)
+    public void ShootGrapple(Transform GunShotPoint)
     {
-        _ShotPoint = ShotTransform;
+        _ShotPoint = GunShotPoint;
 
-        Ray ray = new Ray(ShotTransform.position, ShotTransform.forward);
+        Ray ray = new Ray(GunShotPoint.position, GunShotPoint.forward);
         _isGrappled = Physics.Raycast(ray, out RaycastHit hitInfo, 10000f);
         if (_isGrappled)
         {
             _lineRenderer.enabled = true;
-            _lineRenderer.SetPosition(0, ShotTransform.position);
+            _lineRenderer.SetPosition(0, GunShotPoint.position);
             _lineRenderer.SetPosition(1, hitInfo.point);
 
 
-            if (_curGrappleBehaivor != null)
+            if (_curGrappleBehavior != null)
             {
-                _curGrappleBehaivor.SetObjRigidbody(_rb);
-                _curGrappleBehaivor.SetHitLocation(hitInfo.point);
+                _curGrappleBehavior.SetObjRigidbody(_rb);
+                _curGrappleBehavior.SetHitLocation(hitInfo.point);
             }
 
             _hitLocation = hitInfo.point;
@@ -49,7 +49,7 @@ public class GrappleShooter : MonoBehaviour
     {
         _lineRenderer.enabled = false;
         _isGrappled = false;
-        _curGrappleBehaivor = null;
+        _curGrappleBehavior = null;
     }
     public void UpdateGrappleShooter()
     {
@@ -59,16 +59,16 @@ public class GrappleShooter : MonoBehaviour
     public void FixedUpdateGrappleShooter()
     {
         if (!_isGrappled) return;
-        if (_curGrappleBehaivor == null) return;
+        if (_curGrappleBehavior == null) return;
 
-        _curGrappleBehaivor.FixedUpdateGrappleBehaivor();
+        _curGrappleBehavior.FixedUpdateGrappleBehaivor();
     }
-    public void SetGrappleBehavior(GrappleBehaivor newBehaivor)
+    public void SetGrappleBehavior(GrappleBehavior newBehaivor)
     {
-        _curGrappleBehaivor = newBehaivor;
-        _curGrappleBehaivor.SetObjRigidbody(_rb);
-        _curGrappleBehaivor.SetHitLocation(_hitLocation);
-        _curGrappleBehaivor.SetGrappleShooter(this);
-        _curGrappleBehaivor.StartGrappleHehaivor();
+        _curGrappleBehavior = newBehaivor;
+        _curGrappleBehavior.SetObjRigidbody(_rb);
+        _curGrappleBehavior.SetHitLocation(_hitLocation);
+        _curGrappleBehavior.SetGrappleShooter(this);
+        _curGrappleBehavior.StartGrappleBehavior();
     }
 }

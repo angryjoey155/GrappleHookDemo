@@ -2,7 +2,7 @@ using System;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
-public class SpringGrapple : GrappleBehaivor
+public class SpringGrapple : GrappleBehavior
 {
     float _SpringConstant = 30f;
     float _RestLength = 10f;
@@ -12,7 +12,7 @@ public class SpringGrapple : GrappleBehaivor
     float _displacementFromOrignialLocation = 5f;
     public override void OnGrappleHit()
     {
-        _RestLength = (_GrappleHitLoc - _objRigidbody.position).magnitude - _displacementFromOrignialLocation;
+        _RestLength = (_grappleHitLoc - _objRigidbody.position).magnitude - _displacementFromOrignialLocation;
 
     }
     override public void FixedUpdateGrappleBehaivor()
@@ -22,16 +22,17 @@ public class SpringGrapple : GrappleBehaivor
 
     private void ApplySpringForce()
     {
-        float distance = (_objRigidbody.transform.position - _GrappleHitLoc).magnitude;
+        float distance = (_objRigidbody.transform.position - _grappleHitLoc).magnitude;
         float displacement = distance - _RestLength;
 
         if (displacement < 0)
             return;
 
-        Vector3 direction = (_objRigidbody.transform.position - _GrappleHitLoc).normalized;
+        Vector3 direction = (_objRigidbody.transform.position - _grappleHitLoc).normalized;
         float force = -_SpringConstant * displacement;
         force = Math.Clamp(force, -_MaxTension, _MaxTension);
 
-        _objRigidbody.AddForce(force * direction - _objRigidbody.linearVelocity * _Damping, ForceMode.Force);
+        _objRigidbody.AddForce(force * direction - _objRigidbody.linearVelocity * _Damping,
+                                ForceMode.Force);
     }
 }

@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class PullingGrapple : GrappleBehaivor
+public class PullingGrapple : GrappleBehavior
 {
     float _pullingSpeed = 10f;
     float _ropeLength;
@@ -14,11 +14,11 @@ public class PullingGrapple : GrappleBehaivor
     float _MaxTension = 150f;
     override public void OnGrappleHit()
     {
-        _ropeLength = (_GrappleHitLoc - _objRigidbody.position).magnitude;
+        _ropeLength = (_grappleHitLoc - _objRigidbody.position).magnitude;
     }
     override public void FixedUpdateGrappleBehaivor()
     {
-        float distanceToGapple = (_objRigidbody.position - _GrappleHitLoc).magnitude;
+        float distanceToGapple = (_objRigidbody.position - _grappleHitLoc).magnitude;
 
         
         if (distanceToGapple < _ropeMinLength)
@@ -35,16 +35,17 @@ public class PullingGrapple : GrappleBehaivor
     }
     void ApplyPullingForce()
     {
-        float distance = (_objRigidbody.transform.position - _GrappleHitLoc).magnitude;
+        float distance = (_objRigidbody.transform.position - _grappleHitLoc).magnitude;
         float displacement = distance - _RestLength;
 
         if (displacement < 0)
             return;
 
-        Vector3 direction = (_objRigidbody.transform.position - _GrappleHitLoc).normalized;
+        Vector3 direction = (_objRigidbody.transform.position - _grappleHitLoc).normalized;
         float force = -_SpringConstant * displacement;
         force = Math.Clamp(force, -_MaxTension, _MaxTension);
 
-        _objRigidbody.AddForce(force * direction - _objRigidbody.linearVelocity * _Damping, ForceMode.Force);
+        _objRigidbody.AddForce(force * direction - _objRigidbody.linearVelocity * _Damping,
+                                ForceMode.Force);
     }
 }
